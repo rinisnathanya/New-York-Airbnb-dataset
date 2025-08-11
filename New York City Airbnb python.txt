@@ -1,0 +1,68 @@
+# 🗽 New York City Airbnb Data Analysis
+
+## 📌 Project Overview
+This project analyzes the **New York City Airbnb Open Data** to explore property distribution, pricing patterns, availability, and other trends.  
+The project involves:
+
+- **Data Cleaning & Preparation**
+- **Exploratory Data Analysis (EDA)** with visualizations
+- **Correlation analysis**
+- **Interactive Dashboard** in Power BI
+- **Key insights** from the dataset
+
+Dataset Source: [Inside Airbnb – NYC Listing Data](http://insideairbnb.com)  
+Dataset Size: ~49,000 rows × 16 columns
+
+
+## 📂 Files in Repository
+
+| File Name | Description |
+|-----------|-------------|
+| `NY-City-Airbnb.ipynb` | Jupyter Notebook – Python-based data cleaning, EDA, and visualizations |
+| `AB_NYC_2019.csv` | Original NYC Airbnb dataset |
+| `README.md` | Project documentation file (this file) |
+
+
+## 🛠 Tools & Technologies Used
+- **Python**: pandas, numpy, matplotlib, seaborn
+- **Jupyter Notebook**
+- **GitHub** (project hosting)
+
+
+## 📊 Data Cleaning Steps
+**In Python:**
+- Removed duplicate entries
+- Dropped rows with missing essential columns (`id`, `name`, `host_id`, `neighbourhood_group`, `latitude`, `longitude`, `room_type`, `price`)
+- Filled missing `reviews_per_month` with `0`
+- Kept `last_review` nulls as an indicator of “No reviews yet”
+- Corrected data types (dates, numbers, text)
+
+
+## 🔍 Exploratory Data Analysis (EDA)
+
+### Python Visualizations:
+- **Bar Charts:** distribution of listings by `room_type` and `neighbourhood_group`
+- **Box Plots:** price outlier detection by `neighbourhood_group`
+- **Histograms:** price distribution, minimum nights, number of reviews
+- **Correlation Matrix Heatmap:** relationship between numeric variables
+- **Line Graphs:** trends for price, reviews, and availabilit
+
+
+## 🚀 How to Run This Project
+
+### Option 1 – Jupyter Notebook
+1. Install dependencies: 2. Open `NY-City-Airbnb.ipynb` in Jupyter Notebook or JupyterLab.
+3. Run all cells.
+
+## 📢 Key Insights
+- **Manhattan** has the highest average prices.
+- **Entire home/apt** is the most expensive room type, while **shared rooms** are the cheapest.
+- Many listings with high minimum nights inflate the maximum range.
+- Several listings have availability set for the entire year.
+- Strong clustering of reviews around popular tourist areas.
+
+## 📜 License
+This project is licensed under the MIT License – feel free to use and modify the code and visuals.
+
+
+ 

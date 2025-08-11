@@ -1,0 +1,82 @@
+# New York City Airbnb Power BI Dashboard
+
+## 📊 Project Overview
+This project analyzes the **NYC Airbnb dataset** using Power BI. The objective was to provide data insights through visualizations, interactive filters, and KPIs with proper data cleaning, exploration, and modeling.
+
+The interactive dashboard allows users to:
+- Explore average price and availability trends by neighborhood and room type
+- Compare listing counts across locations
+- Filter and analyze data by borough, room type, and availability status
+
+---
+
+## 🗃️ Data Source
+
+- **Dataset:** New York City Airbnb Open Data (Kaggle)
+- **File:** `AB_NYC_2019.csv`
+- **Content:** Listing IDs, host info, location, room type, price, reviews, and availability data
+
+---
+
+## 🔄 Data Cleaning (Power Query)
+
+Steps performed during data cleaning:
+- Converted columns to appropriate data types (number, text, date).
+- Handled nulls:
+  - Created an **AvailabilityStatus** column:
+    - “Available” (availability_365 > 0)
+    - “Unavailable” (availability_365 = 0)
+    - “Unknown” (availability_365 is null)
+  - Created **ReviewStatus** column:
+    - “Has Reviews” (non-null last_review)
+    - “No Reviews” (null last_review)
+- Removed duplicates using the id column.
+- Ensured there were no type conversion or formula errors.
+
+---
+
+## 📊 Exploratory Data Analysis (EDA) & Dashboard Visuals
+
+### Key Visuals Included:
+- **Bar Charts:**  
+  - Count of listings by top neighborhoods and boroughs
+- **Line Chart:**  
+  - Average price by neighborhood group and room type
+- **Donut/Ring Chart:**  
+  - Average price by neighborhood group and neighborhood
+- **Map Visualization:**  
+  - Geographic distribution of listings by major NYC boroughs
+- **Interactive Matrix/Grid Chart:**  
+  - Color-coded average prices by neighborhood and neighborhood group
+- **Table:**  
+  - Minimum prices by neighborhood and room type for reference
+- **Slicers/Filters:**  
+  - User can filter by Room Type, Borough, Availability Status, and more
+
+### Interactivity:
+- Slicers for:
+  - Borough/Neighborhood group
+  - Room type
+  - Availability status
+- Interactive map and color-coded matrix for deep exploration
+
+---
+
+## 🧮 Data Modeling
+
+- Used a single NYC Airbnb listings table.
+- Added calculated columns for status fields (“AvailabilityStatus”, “ReviewStatus”).
+- No additional relationships or star schema needed due to one-table structure.
+
+---
+
+## 📈 How To Use
+1. Open the `.pbix` file in Power BI Desktop.
+2. Interact with the dashboard using slicers and filters.
+3. Explore neighborhood, price, and availability trends visually.
+
+---
+
+## 📄 License
+Dataset and project for educational use only. Original data © Kaggle/NYC Airbnb.
+

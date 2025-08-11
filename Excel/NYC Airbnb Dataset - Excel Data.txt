@@ -1,0 +1,161 @@
+# NYC Airbnb Dataset - Excel Data Cleaning and Analysis
+
+## Overview
+
+This Excel workbook contains the cleaned and processed NYC Airbnb dataset, along with key PivotTables, charts, and dashboards to perform Exploratory Data Analysis (EDA). The goal was to handle missing values, format columns correctly, create KPIs, and build an interactive dashboard for insights.
+
+---
+
+## Step-by-Step Process
+
+### 1. Initial Data Cleaning
+
+- **Identify and handle missing numeric values:**
+
+  - For numeric columns like `reviews_per_month` and `price`:
+
+    - Checked for blanks by filtering the column.
+
+    - For `reviews_per_month` (where ~10,000 blanks appear), filled missing values with 0 to indicate “no reviews”:
+
+      ```
+      =IF(D2="", 0, D2)
+      ```
+
+      (Assuming `reviews_per_month` data is in D2:D1000)
+
+    - For `price`:
+
+      - Found some price values as `0` (about 12 rows).
+
+      - Removed those rows completely (filter price = 0, select all filtered rows, right-click → Delete Row).
+
+    - For `reviews_per_month` and `price`, numeric columns were formatted as Number (or Currency for price).
+
+- **Handle missing categorical values (`host_name`):**
+
+  - Filled blanks with the placeholder `"Unknown Host"` using a helper column:
+
+    ```
+    =IF(C2="", "Unknown Host", C2)
+    ```
+
+    (Assuming `host_name` in column C)
+
+- **Handle missing dates (`last_review`):**
+
+  - Created a helper column with the formula:
+
+    ```
+    =IF(ISBLANK(E2), "No Review", TEXT(E2, "yyyy-mm-dd"))
+    ```
+
+    (Assuming `last_review` in column E)
+
+  - Used this helper column for dashboards and reports, keeping the original date column intact.
+
+- **Availability column:**
+
+  - Kept 0 as-is to represent fully unavailable listings.
+
+  - Created a helper column to flag availability status:
+
+    ```
+    =IF(G2=0, "Not Available", "Available")
+    ```
+
+    (Assuming `availability_365` in column G)
+
+---
+
+### 2. Column Formatting
+
+- Formatted **Date columns** (`last_review`) as Date type:
+
+  - Selected column → Home tab → Number Format → Short Date.
+
+- Formatted **Price** and other numeric columns as Currency or Number with 0 decimal places.
+
+- Checked and verified **categorical columns** (e.g., `room_type`, `neighbourhood_group`) for consistency manually or using filters.
+
+---
+
+### 3. Creating KPIs Using PivotTables
+
+- **Total Listings:**
+
+  - Used unique identifier column (e.g., `id`) in Values.
+
+  - Set aggregation to **Count** via Value Field Settings.
+
+- **Average Price Overall and by Category:**
+
+  - Dragged `price` to Values.
+
+  - Changed aggregation to **Average**.
+
+  - Dragged `neighbourhood_group` or `room_type` to Rows to segment by category.
+
+- **Number of Listings with Zero Availability:**
+
+  - Dragged the helper **Availability Flag** column to Rows.
+
+  - Counted unique listings to see how many are “Not Available” vs “Available.”
+
+- **Sum of Availability by Neighborhood:**
+
+  - Dragged `neighbourhood_group` to Rows.
+
+  - Dragged `availability_365` to Values.
+
+  - Ensured aggregation set to **Sum**.
+
+---
+
+### 4. Adding Interactivity with Slicers
+
+- Selected PivotTables.
+
+- Went to **PivotTable Analyze** tab → **Insert Slicer**.
+
+- Added slicers for fields like `neighbourhood_group` and `room_type`.
+
+- Positioned slicers on the worksheet for easy filtering.
+
+- Connected slicers to multiple PivotTables using **Report Connections** to synchronize filtering.
+
+---
+
+### 5. Building the Dashboard
+
+- Moved all main PivotTables, charts, and slicers into a single **Dashboard** worksheet.
+
+- Arranged elements clearly with descriptive titles and labels.
+
+- Added text boxes to explain insights and highlight key metrics.
+
+---
+
+### Summary of Important Formulas Used
+
+| Purpose                                      | Formula Example                                                | Notes                               |
+|----------------------------------------------|----------------------------------------------------------------|-----------------------------------|
+| Fill missing numeric values with zero        | `=IF(D2="", 0, D2)`                                            | For `reviews_per_month`            |
+| Fill missing categorical values with placeholder | `=IF(C2="", "Unknown Host", C2)`                               | For `host_name`                   |
+| Create helper for last review missing         | `=IF(ISBLANK(E2), "No Review", TEXT(E2, "yyyy-mm-dd"))`        | For `last_review` as text for display |
+| Flag availability status                      | `=IF(G2=0, "Not Available", "Available")`                      | For `availability_365`            |
+
+---
+
+## Tips and Best Practices
+
+- Always create helper columns for data transformations instead of overwriting original data to preserve data integrity.
+
+- Refresh your PivotTables regularly after making changes: Right-click PivotTable → Refresh.
+
+- Format numbers and dates consistently for accurate analysis and dashboards.
+
+- Use slicers to make dashboards interactive and user-friendly.
+
+
+
